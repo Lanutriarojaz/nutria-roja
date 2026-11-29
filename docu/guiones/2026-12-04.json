@@ -1,0 +1,85 @@
+{
+ "fecha": "2026-12-04",
+ "topic_id": "olas_bioluminiscentes",
+ "categoria": "naturaleza",
+ "pregunta": "¿Por qué brillan algunas olas de noche?",
+ "titulo": "El secreto de las olas que brillan",
+ "escenas": [
+  {
+   "n": 1,
+   "locucion": "¿Por qué brillan algunas olas de noche? Parece magia, pero no lo es.",
+   "busqueda_en": "bioluminescent waves",
+   "alternativa_en": "glowing ocean night",
+   "texto_pantalla": "Olas que brillan"
+  },
+  {
+   "n": 2,
+   "locucion": "Este fenómeno se llama bioluminiscencia marina.",
+   "busqueda_en": "bioluminescent sea",
+   "alternativa_en": "ocean glowing night",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 3,
+   "locucion": "Lo producen diminutos organismos, como dinoflagelados, que emiten luz al moverse o agitarse el agua.",
+   "busqueda_en": "plankton ocean",
+   "alternativa_en": "microorganisms ocean",
+   "texto_pantalla": "Vida microscópica"
+  },
+  {
+   "n": 4,
+   "locucion": "Cuando una ola rompe, millones de estos seres se iluminan al mismo tiempo.",
+   "busqueda_en": "wave crashing night",
+   "alternativa_en": "ocean surf night",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 5,
+   "locucion": "Su luz es una reacción química: luciferina y oxígeno en su interior producen un destello azul verdoso.",
+   "busqueda_en": "plankton glowing water",
+   "alternativa_en": "bioluminescent plankton",
+   "texto_pantalla": "Luz química"
+  },
+  {
+   "n": 6,
+   "locucion": "Este resplandor suele verse en mares cálidos y en noches tranquilas y oscuras.",
+   "busqueda_en": "tropical night beach",
+   "alternativa_en": "calm sea night",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 7,
+   "locucion": "No hay electricidad ni magia: es la defensa natural de organismos diminutos que iluminan el mar.",
+   "busqueda_en": "bioluminescent beach",
+   "alternativa_en": "night glowing sea",
+   "texto_pantalla": "Naturaleza brillante"
+  }
+ ],
+ "fuentes": [
+  {
+   "afirmacion": "La bioluminiscencia marina es producida por dinoflagelados que emiten luz azul verdosa al ser agitados.",
+   "titulo": "What is Bioluminescence?",
+   "url": "https://oceanservice.noaa.gov/facts/biolum.html",
+   "editor": "NOAA"
+  },
+  {
+   "afirmacion": "La luz se genera por una reacción química de luciferina y oxígeno.",
+   "titulo": "Marine Bioluminescence",
+   "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/ocean-life/bioluminescence/",
+   "editor": "Woods Hole Oceanographic Institution"
+  }
+ ],
+ "metadatos": {
+  "titulo": "Por qué brillan las olas de noche | La Nutria Roja",
+  "descripcion": "El mar puede iluminarse sin electricidad ni magia. Descubre por qué algunas olas brillan en la oscuridad.",
+  "hashtags": [
+   "#LaNutriaRoja",
+   "#océano",
+   "#bioluminiscencia"
+  ]
+ },
+ "riesgos": [
+  "La intensidad y las condiciones exactas de bioluminiscencia varían según la especie de dinoflagelado y localización."
+ ],
+ "autor": "chatgpt"
+}
