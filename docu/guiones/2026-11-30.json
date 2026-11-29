@@ -1,0 +1,92 @@
+{
+ "fecha": "2026-11-30",
+ "topic_id": "nubes-lenticulares-explicacion",
+ "categoria": "ciencia",
+ "pregunta": "¿Por qué se forman las nubes lenticulares?",
+ "titulo": "El secreto de las nubes lenticulares",
+ "escenas": [
+  {
+   "n": 1,
+   "locucion": "¿Por qué se forman las nubes lenticulares? Parecen ovnis flotando en el cielo.",
+   "busqueda_en": "lenticular clouds",
+   "alternativa_en": "strange mountain clouds",
+   "texto_pantalla": "Nubes lenticulares"
+  },
+  {
+   "n": 2,
+   "locucion": "Aparecen sobre todo cerca de montañas altas y crestas afiladas.",
+   "busqueda_en": "mountain landscape clouds",
+   "alternativa_en": "alpine peaks sky",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 3,
+   "locucion": "Cuando el viento choca con la montaña, el aire se ve obligado a subir.",
+   "busqueda_en": "windy mountain slope",
+   "alternativa_en": "mountain airflow",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 4,
+   "locucion": "Al elevarse, el aire se enfría y la humedad se condensa en forma de nube.",
+   "busqueda_en": "cloud forming mountain",
+   "alternativa_en": "misty peaks",
+   "texto_pantalla": "El aire se enfría"
+  },
+  {
+   "n": 5,
+   "locucion": "Si el viento mantiene un flujo estable, la nube adopta una forma de lente o platillo.",
+   "busqueda_en": "lens cloud shape",
+   "alternativa_en": "ufo shaped cloud",
+   "texto_pantalla": "Flujo estable"
+  },
+  {
+   "n": 6,
+   "locucion": "Aunque parecen moverse, en realidad el aire fluye a través de ellas y la nube se regenera continuamente.",
+   "busqueda_en": "cloud timelapse mountains",
+   "alternativa_en": "moving clouds peaks",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 7,
+   "locucion": "Por eso pueden quedarse fijas sobre una montaña durante horas, como si flotaran en el mismo punto.",
+   "busqueda_en": "stationary cloud mountain",
+   "alternativa_en": "hovering clouds",
+   "texto_pantalla": "Parece inmóvil"
+  },
+  {
+   "n": 8,
+   "locucion": "Son una señal de vientos fuertes en altura… y la prueba de que la atmósfera es un río invisible en movimiento.",
+   "busqueda_en": "windy sky landscape",
+   "alternativa_en": "high altitude wind",
+   "texto_pantalla": ""
+  }
+ ],
+ "fuentes": [
+  {
+   "afirmacion": "Las nubes lenticulares se forman cuando el aire húmedo se eleva sobre montañas y se condensa en capas estables.",
+   "titulo": "Lenticular Clouds",
+   "url": "https://www.weather.gov/jetstream/lenticular",
+   "editor": "NOAA"
+  },
+  {
+   "afirmacion": "Estas nubes permanecen estacionarias porque el aire fluye a través de ellas mientras se condensa y evapora continuamente.",
+   "titulo": "Lenticular Clouds | NASA Earth Observatory",
+   "url": "https://earthobservatory.nasa.gov/images/146946/lenticular-clouds",
+   "editor": "NASA"
+  }
+ ],
+ "metadatos": {
+  "titulo": "Por qué las nubes lenticulares parecen ovnis",
+  "descripcion": "Descubre cómo el viento y las montañas crean estas nubes en forma de platillo.",
+  "hashtags": [
+   "#LaNutriaRoja",
+   "#Nubes",
+   "#Ciencia"
+  ]
+ },
+ "riesgos": [
+  "Posible confusión entre movimiento real de la nube y del aire"
+ ],
+ "autor": "chatgpt"
+}
