@@ -1,0 +1,47 @@
+{
+ "fecha": "2026-12-05",
+ "año": 1901,
+ "hecho": "nace Walt Disney, pionero del cine de animación y creador de Mickey Mouse",
+ "articulo": "Walt Disney",
+ "sujeto": "Walt Disney",
+ "detalles_clave": "Estados Unidos, décadas 1920-1960, fotos de estudio y retratos; no usar imágenes de Disney modernas con copyright",
+ "gancho": "El hombre que convirtió un ratón en un imperio",
+ "frases": [
+  "Un día como hoy, 5 de diciembre de 1901, nacía Walt Disney en Chicago.",
+  "De niño dibujaba sin parar y vendía sus bocetos a los vecinos.",
+  "Con su hermano Roy fundó un pequeño estudio que acabaría siendo Disney.",
+  "Mickey Mouse apareció en 1928 y cambió la animación para siempre.",
+  "Antes de morir, dejó planeado Disneyland y soñaba con un mundo futurista."
+ ],
+ "pregunta": "¿Cuál es tu personaje de Disney favorito de siempre?",
+ "titulo": "Walt Disney nació un 5 de diciembre de 1901 🎨",
+ "descripcion": "Walt Disney, el hombre que convirtió un ratón en un imperio. Fundó su estudio con su hermano y creó a Mickey Mouse. #historia #undiacomohoy #curiosidades #Disney #animación",
+ "busquedas": [
+  "Walt Disney 1930s portrait",
+  "Walt Disney Mickey Mouse early",
+  "Walt Disney studio 1950s"
+ ],
+ "plan_b": {
+  "año": 2011,
+  "hecho": "se anuncia el descubrimiento de Kepler-22b, el primer planeta potencialmente habitable fuera del sistema solar",
+  "articulo": "Kepler-22b",
+  "sujeto": "Kepler-22b",
+  "detalles_clave": "NASA, exoplanetas, imágenes conceptuales y telescopio Kepler; no usar fotos artísticas no oficiales",
+  "gancho": "El planeta que hizo soñar con otra Tierra",
+  "frases": [
+   "Un día como hoy, 5 de diciembre de 2011, la NASA anunció Kepler-22b.",
+   "Es el primer planeta en la zona habitable alrededor de una estrella como el Sol.",
+   "Está a 600 años luz y podría tener agua líquida en su superficie.",
+   "Fue descubierto por el telescopio espacial Kepler tras años de observaciones.",
+   "Su hallazgo abrió la búsqueda real de mundos parecidos al nuestro."
+  ],
+  "pregunta": "¿Te gustaría visitar otro planeta habitable algún día?",
+  "titulo": "Kepler-22b: el exoplaneta que soñó con otra Tierra 🌍",
+  "descripcion": "Kepler-22b, anunciado el 5 de diciembre de 2011, hizo soñar con otra Tierra. Primer exoplaneta en zona habitable. #historia #undiacomohoy #curiosidades #NASA #espacio",
+  "busquedas": [
+   "Kepler-22b NASA image",
+   "Kepler space telescope",
+   "exoplanet discovery 2011"
+  ]
+ }
+}
