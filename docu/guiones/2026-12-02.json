@@ -1,0 +1,85 @@
+{
+ "fecha": "2026-12-02",
+ "topic_id": "murcielagos-eco-localizacion",
+ "categoria": "naturaleza|ciencia|mundo",
+ "pregunta": "¿Cómo cazan a oscuras los murciélagos?",
+ "titulo": "El radar natural de los murciélagos",
+ "escenas": [
+  {
+   "n": 1,
+   "locucion": "¿Cómo cazan a oscuras los murciélagos? Tienen un truco digno de ciencia ficción.",
+   "busqueda_en": "bat flying night",
+   "alternativa_en": "bat hunting sky",
+   "texto_pantalla": "Cazan sin luz"
+  },
+  {
+   "n": 2,
+   "locucion": "Los murciélagos insectívoros emiten ultrasonidos, sonidos tan agudos que nosotros no podemos oírlos.",
+   "busqueda_en": "bat echolocation",
+   "alternativa_en": "bat ultrasound night",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 3,
+   "locucion": "Estos sonidos rebotan en paredes, hojas y presas diminutas, como polillas o mosquitos.",
+   "busqueda_en": "forest night trees",
+   "alternativa_en": "jungle dark",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 4,
+   "locucion": "Al escuchar el eco, el murciélago crea un mapa mental tridimensional de su entorno.",
+   "busqueda_en": "bat flying forest",
+   "alternativa_en": "bat cave night",
+   "texto_pantalla": "Mapa en eco"
+  },
+  {
+   "n": 5,
+   "locucion": "Cada eco revela la distancia, el tamaño y hasta el movimiento de un insecto en la oscuridad total.",
+   "busqueda_en": "insects flying night",
+   "alternativa_en": "moth night close",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 6,
+   "locucion": "Al acercarse a la presa, sus pulsos ultrasónicos se aceleran, como un radar que enfoca su objetivo.",
+   "busqueda_en": "bat hunting insect",
+   "alternativa_en": "bat catch moth",
+   "texto_pantalla": "Radar natural"
+  },
+  {
+   "n": 7,
+   "locucion": "Gracias a esta ecolocalización, los murciélagos cazan cientos de insectos cada noche sin verlos.",
+   "busqueda_en": "bat swarm night",
+   "alternativa_en": "bats sky dark",
+   "texto_pantalla": "Cazan a ciegas"
+  }
+ ],
+ "fuentes": [
+  {
+   "afirmacion": "Los murciélagos usan ultrasonidos para ecolocalización y cazar en la oscuridad.",
+   "titulo": "Bat Echolocation",
+   "url": "https://www.britannica.com/animal/bat-mammal/Echolocation",
+   "editor": "Encyclopaedia Britannica"
+  },
+  {
+   "afirmacion": "Los ecos permiten a los murciélagos detectar insectos y obstáculos en 3D.",
+   "titulo": "Echolocation in Bats",
+   "url": "https://www.nationalgeographic.com/animals/mammals/facts/bats",
+   "editor": "National Geographic"
+  }
+ ],
+ "metadatos": {
+  "titulo": "Cómo cazan los murciélagos en la oscuridad",
+  "descripcion": "Los murciélagos usan ultrasonidos para crear un mapa en 3D y cazar sin luz.",
+  "hashtags": [
+   "#LaNutriaRoja",
+   "#Naturaleza",
+   "#Murciélagos"
+  ]
+ },
+ "riesgos": [
+  "Ninguno, información ampliamente confirmada"
+ ],
+ "autor": "chatgpt"
+}
