@@ -28,5 +28,11 @@
   "topic_id": "secreto-patas-gecko",
   "titulo": "El secreto físico de los geckos",
   "autor": "gemini"
+ },
+ {
+  "fecha": "2026-11-30",
+  "topic_id": "por-que-truena-despues-del-rayo",
+  "titulo": "Por qué el trueno suena después del rayo",
+  "autor": "gemini"
  }
 ]
