@@ -40,5 +40,11 @@
   "topic_id": "secreto-vuelo-abejorros",
   "titulo": "La física imposible del abejorro",
   "autor": "gemini"
+ },
+ {
+  "fecha": "2026-12-04",
+  "topic_id": "olas_bioluminiscentes",
+  "titulo": "El secreto de las olas que brillan",
+  "autor": "chatgpt"
  }
 ]
