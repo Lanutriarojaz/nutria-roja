@@ -46,5 +46,11 @@
   "topic_id": "olas_bioluminiscentes",
   "titulo": "El secreto de las olas que brillan",
   "autor": "chatgpt"
+ },
+ {
+  "fecha": "2026-12-07",
+  "topic_id": "forma-yunque-tormentas",
+  "titulo": "¿Por qué las tormentas se aplanan como un yunque?",
+  "autor": "gemini"
  }
 ]
