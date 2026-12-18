@@ -159,11 +159,17 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('accion', choices=['preparar', 'guardar'])
     ap.add_argument('--desde', help='lunes de la semana (AAAA-MM-DD); por defecto, el próximo lunes')
+    ap.add_argument('--si-falta', action='store_true', help='solo si es fin de semana y aún no están preparados')
     a = ap.parse_args()
     if a.accion == 'preparar':
         hoy = dt.date.today()
         lunes = dt.date.fromisoformat(a.desde) if a.desde else hoy + dt.timedelta(days=(7 - hoy.weekday()) % 7 or 7)
-        preparar(lunes)
+        primero = os.path.join(ENCARGOS, '1.txt')
+        listo = os.path.exists(primero) and f'"fecha": "{lunes}"' in open(primero).read()
+        if a.si_falta and (hoy.weekday() < 5 or listo):
+            print('Nada que preparar')
+        else:
+            preparar(lunes)
     else:
         try:
             guardar(sys.stdin.read())

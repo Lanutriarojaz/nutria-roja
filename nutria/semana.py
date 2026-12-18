@@ -8,7 +8,7 @@ import random
 import shutil
 import traceback
 
-from . import calidad, encargos, fuentes, guion, video
+from . import calidad, encargos, fuentes, guion, plan, video
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
@@ -282,13 +282,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--desde', help='primer día (AAAA-MM-DD); por omisión, hoy')
     ap.add_argument('--dias', type=int, default=7)
+    ap.add_argument('--fechas', help='días sueltos separados por comas (manda sobre --desde/--dias): para rehacer solo los que faltan')
+    ap.add_argument('--previa', help='tirada.json ya publicada: conserva sus días y evita repetir temas')
     ap.add_argument('--salida', default=os.path.join(RAIZ, 'salida'))
     a = ap.parse_args()
     inicio = dt.date.fromisoformat(a.desde) if a.desde else dt.date.today()
+    fechas = [dt.date.fromisoformat(x) for x in a.fechas.split(',') if x] if a.fechas else [inicio + dt.timedelta(days=k) for k in range(a.dias)]
+    previa = plan.leer(a.previa)
     shutil.rmtree(a.salida, ignore_errors=True); os.makedirs(a.salida)
-    tirada, usados = [], []
-    for k in range(a.dias):
-        f = inicio + dt.timedelta(days=k)
+    tirada, usados = [], [v['articulo'] for v in previa if v.get('ok') and v.get('articulo')]
+    for f in fechas:
         print(f'▶ {f}', flush=True)
         try:
             info = un_dia(f, os.path.join(a.salida, f.isoformat()), usados)
@@ -299,7 +302,7 @@ def main():
             traceback.print_exc()
             tirada.append({'fecha': f.isoformat(), 'ok': False, 'error': str(e)[:500]})
             print(f'  ✖ {e}', flush=True)
-    json.dump(tirada, open(os.path.join(a.salida, 'tirada.json'), 'w'), ensure_ascii=False, indent=2)
+    json.dump(plan.fusionar(previa, tirada), open(os.path.join(a.salida, 'tirada.json'), 'w'), ensure_ascii=False, indent=2)
     bien = sum(t['ok'] for t in tirada)
     print(f'Hechos {bien}/{len(tirada)}')
     if bien == 0:

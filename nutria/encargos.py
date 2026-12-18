@@ -152,6 +152,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('accion', choices=['preparar', 'guardar'])
     ap.add_argument('--desde')
+    ap.add_argument('--si-falta', action='store_true', help='solo si es fin de semana y aún no están preparados')
     a = ap.parse_args()
     if a.accion == 'guardar':
         fecha, titulo = guardar(sys.stdin.read())
@@ -159,6 +160,8 @@ def main():
     else:
         hoy = dt.date.today()
         desde = dt.date.fromisoformat(a.desde) if a.desde else hoy + dt.timedelta(days=(7 - hoy.weekday()) % 7 or 7)
+        if a.si_falta and (hoy.weekday() < 5 or os.path.exists(os.path.join(ENCARGOS, f'meta-{desde}.json'))):
+            print('Nada que preparar'); return
         preparar(desde)
 
 

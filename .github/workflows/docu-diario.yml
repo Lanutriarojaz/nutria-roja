@@ -1,14 +1,17 @@
 name: Documental del día
 
-# Lunes, miércoles y viernes por la mañana: monta el microdocumental (guion de ChatGPT o, si no llegó, de Gemini),
-# pasa el control de calidad y lo programa en Buffer a las 19:00 de Madrid. Si algo falla, no se publica y avisa.
+# Documentales de lunes, miércoles y viernes a las 19:00. Se fabrican LA VÍSPERA (guion de ChatGPT o, si no llegó, de Gemini), pasan el control
+# de calidad y se programan en Buffer. El del lunes lo arranca el atajo del iPhone el domingo. Tres turnos al día: si uno llega tarde o falla,
+# lo hace el siguiente; si ya está hecho, acaba en segundos. (Antes había un solo turno el mismo día: con GitHub 10 h tarde se perdía.)
 on:
   schedule:
-    - cron: '15 8 * * 1,3,5'
+    - cron: '23 1 * * *'
+    - cron: '23 7 * * *'
+    - cron: '23 12 * * *'
   workflow_dispatch:
     inputs:
       fecha:
-        description: 'Día (AAAA-MM-DD). Vacío = hoy'
+        description: 'Día (AAAA-MM-DD). Vacío = el próximo que falte'
         required: false
       publicar:
         description: 'Subir y programar en Buffer'
@@ -42,14 +45,21 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - name: ¿Toca hacer alguno?
+        id: plan
+        run: |
+          python -m nutria.plan documental ${{ inputs.fecha && format('--fecha {0}', inputs.fecha) || '' }} \
+            ${{ github.event_name == 'workflow_dispatch' && !inputs.publicar && '--todo' || '' }}
       - name: Instalar ffmpeg y dependencias
+        if: steps.plan.outputs.hacer == 'si'
         run: |
           for i in 1 2 3 4 5; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && break; sleep 30; done
           pip install -q -r requirements.txt
       - name: Montar el documental (con control de calidad)
-        run: python -m docu.diario ${{ inputs.fecha && format('--fecha {0}', inputs.fecha) || '' }}
+        if: steps.plan.outputs.hacer == 'si'
+        run: python -m docu.diario --fecha ${{ steps.plan.outputs.fecha }}
       - name: Guardar el vídeo para revisarlo (14 días)
-        if: always()
+        if: always() && steps.plan.outputs.hacer == 'si'
         uses: actions/upload-artifact@v4
         with:
           name: documental
@@ -58,20 +68,13 @@ jobs:
             salida-docu/diario/diario*.json
           retention-days: 14
       - name: Subir el vídeo a la web pública (rama media → GitHub Pages)
-        if: env.PUBLICAR == 'true'
+        if: env.PUBLICAR == 'true' && steps.plan.outputs.hacer == 'si'
         run: |
-          REMOTO="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           nombre=$(basename "$(ls salida-docu/diario/docu-*.mp4 | head -1)")
-          for i in 1 2 3; do
-            rm -rf /tmp/media; git clone -q --depth 1 -b media "$REMOTO" /tmp/media || { mkdir -p /tmp/media; }
-            ( cd /tmp/media && rm -rf .git
-              limite=$(date -d '8 days ago' +%F)
-              for v in docu-*.mp4; do d=$(echo "$v" | grep -o '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]'); [ -n "$d" ] && [ "$d" \< "$limite" ] && rm -f "$v"; done
-              cp "$GITHUB_WORKSPACE"/salida-docu/diario/docu-*.mp4 .
-              git init -q -b media && git add -A && git -c user.name=nutria-bot -c user.email=bot@users.noreply.github.com commit -qm "Documental $nombre"
-              git push -qf "$REMOTO" media ) && break
-            sleep 20
-          done
+          export LIMITE=$(date -d '8 days ago' +%F)
+          .github/media.sh "Documental $nombre" '
+            for v in docu-*.mp4; do d=$(echo "$v" | grep -o "20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]" || true); if [ -n "$d" ] && [ "$d" \< "$LIMITE" ]; then rm -f "$v"; fi; done
+            cp "$GITHUB_WORKSPACE"/salida-docu/diario/docu-*.mp4 .' || exit 1
           for i in $(seq 1 40); do
             [ "$(curl -s -o /dev/null -w '%{http_code}' "$PAGES/$nombre")" = 200 ] && echo "Pages listo" && exit 0
             sleep 15
@@ -93,20 +96,20 @@ jobs:
           MEDIA_BASE: ${{ env.PAGES }}
         run: python -m docu.publicar salida-docu/diario/diario-en.json $([ "$PUBLICAR" = true ] || echo --prueba)
       - name: Guardar el historial (para no repetir temas)
-        if: always() && env.PUBLICAR == 'true'
+        if: always() && env.PUBLICAR == 'true' && steps.plan.outputs.hacer == 'si'
         run: |
           git add docu/historial.json
-          git -c user.name=nutria-bot -c user.email=bot@users.noreply.github.com commit -qm "Documental $(date +%F)" || exit 0
+          git -c user.name=nutria-bot -c user.email=bot@users.noreply.github.com commit -qm "Documental ${{ steps.plan.outputs.fecha }}" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
       - name: Aviso si solo ha fallado el inglés
         if: always() && env.PUBLICAR == 'true' && steps.pub_en.outcome == 'failure' && steps.pub_es.outcome != 'failure'
         run: |
           motivo=$(python -c "import json;print(json.load(open('salida-docu/diario/diario-en.json')).get('motivo',''))" 2>/dev/null)
-          .github/aviso.sh "🦦 The Red Otter: hoy $(date +%d/%m) sin versión en inglés (el español SÍ está programado)" \
+          .github/aviso.sh "🦦 The Red Otter: ${{ steps.plan.outputs.fecha }} sin versión en inglés (el español SÍ está programado)" \
             "El documental en español está programado con normalidad. La versión inglesa no pasó los controles: ${motivo:-mira el registro}. Detalles: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Aviso si no se ha podido publicar
         if: failure() && env.PUBLICAR == 'true' && steps.pub_es.outcome != 'success'
         run: |
           motivo=$(python -c "import json;print(' | '.join(f\"{f}: {json.load(open('salida-docu/diario/'+f)).get('motivo','')}\" for f in ('diario.json','diario-en.json')))" 2>/dev/null)
-          .github/aviso.sh "🎬 El documental del $(date +%d/%m) no se ha publicado" \
-            "No se ha programado el documental de hoy. Motivo: ${motivo:-mira el registro}. Detalles: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          .github/aviso.sh "🎬 Documental del ${{ steps.plan.outputs.fecha }}: sin programar del todo" \
+            "Alguna red no ha quedado programada. Si aún no se había hecho ninguna, se reintenta solo en el siguiente turno. Motivo: ${motivo:-mira el registro}. Detalles: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -1,5 +1,5 @@
 """Vigilante DESPUÉS de publicar: busca en Buffer los posts que fallaron al enviarse en las últimas 30 h (las dos cuentas),
-los reintenta una vez y, si alguno sigue fallando, deja informe-envios.md y ok=no en $GITHUB_OUTPUT para mandar UN correo.
+los reintenta una vez (menos los que Buffer rechaza por el límite diario: publicarlos tarde hace que rechace también el del día siguiente) y, si alguno sigue fallando, deja informe-envios.md y ok=no en $GITHUB_OUTPUT para mandar UN correo.
 Si todo salió bien, silencio. Uso: python -m nutria.envios"""
 import datetime as dt
 import os
@@ -35,6 +35,10 @@ def fallidos(clave, desde):
     return out
 
 
+def por_limite(motivo):
+    return 'posting limit' in motivo.lower() or 'maximum number of posts' in motivo.lower()
+
+
 def main():
     desde = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=30)
     informe, quedan = [], 0
@@ -46,16 +50,20 @@ def main():
             malos = fallidos(clave, desde)
         except Exception as e:
             informe.append(f'- {cuenta}: no pude leer Buffer ({str(e)[:120]})'); continue
+        reintentados = 0
         for n in malos:
             motivo = (n.get('error') or {}).get('message') or '?'
             print(f"✖ {cuenta} {n['dueAt'][:16]} {n['channelService']}: {motivo}")
+            if por_limite(motivo):
+                print('  no se reintenta: saldría tarde y tumbaría el de mañana'); continue
+            reintentados += 1
             try:
                 r = gql(clave, 'mutation($i: PublishPostNowInput!) { publishPostNow(input: $i) { __typename ... on MutationError { message } } }', {'i': {'id': n['id']}})
                 print('  reintento:', r)
             except Exception as e:
                 print('  reintento falló:', str(e)[:120])
         if malos:
-            time.sleep(120)                                 # dar tiempo a Buffer a enviar
+            time.sleep(120 if reintentados else 0)          # dar tiempo a Buffer a enviar
             siguen = {x['id']: x for x in fallidos(clave, desde)}
             for n in malos:
                 if n['id'] in siguen:
@@ -66,7 +74,7 @@ def main():
                     print(f"  ✔ recuperado: {cuenta} {n['channelService']}")
     titulo = f'📺 {quedan} vídeo(s) no se han podido publicar' if quedan else 'Todo publicado'
     texto = '\n'.join([f'# {titulo}', '', *informe, '',
-                       'Se reintentó una vez automáticamente. Para verlos: Buffer → Sent/Error, o dímelo y lo miro.']) + '\n'
+                       'Se reintentó una vez automáticamente (salvo los rechazados por el límite diario). Para verlos: Buffer → Sent/Error, o dímelo y lo miro.']) + '\n'
     open('informe-envios.md', 'w').write(texto)
     print(texto)
     if os.environ.get('GITHUB_OUTPUT'):

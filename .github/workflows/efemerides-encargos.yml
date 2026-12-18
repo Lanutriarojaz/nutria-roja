@@ -1,10 +1,12 @@
 name: Efemérides (encargos para ChatGPT)
 
-# Cada domingo por la tarde: elige con Wikipedia el hecho de cada día de la semana siguiente y deja un encargo por día.
+# Cada fin de semana: elige con Wikipedia el hecho de cada día de la semana siguiente y deja un encargo por día.
 # El atajo «Efemérides guiones» del iPhone los pasa a ChatGPT por la noche; la tirada del lunes los usa si el verificador los aprueba.
 on:
   schedule:
-    - cron: '0 17 * * 0'
+    # Sábado y domingo de madrugada: si GitHub se retrasa horas, los encargos siguen listos antes de las 20:00 del domingo (hora del atajo).
+    - cron: '41 14 * * 6'
+    - cron: '41 4 * * 0'
   workflow_dispatch:
     inputs:
       desde:
@@ -28,7 +30,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -q -r requirements.txt
       - name: Preparar los 7 encargos
-        run: python -m nutria.encargos preparar ${{ inputs.desde && format('--desde {0}', inputs.desde) || '' }}
+        run: python -m nutria.encargos preparar ${{ inputs.desde && format('--desde {0}', inputs.desde) || '--si-falta' }}
       - name: Guardar
         run: |
           git config user.name nutria-bot && git config user.email bot@users.noreply.github.com

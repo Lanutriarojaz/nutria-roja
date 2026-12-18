@@ -11,6 +11,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from .horario import es_efemeride, momento
+
 API = 'https://api.buffer.com'
 REDES = ('tiktok', 'youtube', 'instagram')
 
@@ -76,16 +78,9 @@ def metadatos(servicio, v):
     return {}
 
 
-DIAS_TRAS_DOCU = (1, 3, 5)      # martes, jueves y sábado: el día anterior hubo documental a las 19:00
-
-
-def hora_de(dia, hh, mm):
-    """YouTube (vía Buffer) solo deja 2 vídeos cada 24 h en ventana móvil. Tras un día con documental (13:30 + 19:00),
-    la efeméride a las 13:30 cae justo a 24 h de la anterior y, si Buffer va un minuto tarde, es la tercera y la rechaza
-    (pasó el 21-nov). Esos días sale a las 13:45: 15 min de margen."""
-    if (hh, mm) == (13, 30) and dia.weekday() in DIAS_TRAS_DOCU:
-        return 13, 45
-    return hh, mm
+def en_cola_ya(cola, canal, fecha, hora):
+    """¿Está ya en la cola la efeméride de ese canal y día? No hace falta que coincida la hora exacta (así un cambio de horario no duplica)."""
+    return any(c == canal and d == fecha and (h == hora or (hora != '13:00' and es_efemeride(h) and es_efemeride(hora))) for c, d, h in cola)
 
 
 def main():
@@ -107,14 +102,15 @@ def main():
         if not v.get('ok'):
             continue
         dia = dt.date.fromisoformat(v['fecha'])
-        h, mi = hora_de(dia, hh, mm)
-        cuando = dt.datetime(dia.year, dia.month, dia.day, h, mi, tzinfo=ZoneInfo('Europe/Madrid'))
-        if cuando < dt.datetime.now(ZoneInfo('Europe/Madrid')) + dt.timedelta(minutes=3):
-            print(f"⏭ {v['fecha']}: la hora ya ha pasado, no se programa"); continue
         url = f"{base}/{v.get('archivo') or v['fecha']}.mp4"
         texto = v['descripcion']
         for servicio, c in chs.items():
-            if (c['id'], v['fecha'], f'{h:02d}:{mi:02d}') in en_cola or (c['id'], v['fecha'], f'{hh:02d}:{mm:02d}') in en_cola:
+            cuando = momento(servicio, dia, hh, mm)
+            if cuando is None:
+                print(f"⏭ {v['fecha']} {servicio}: día de descanso (límite de 1 vídeo cada 24 h)"); continue
+            if cuando < dt.datetime.now(ZoneInfo('Europe/Madrid')) + dt.timedelta(minutes=3):
+                print(f"⏭ {v['fecha']} {servicio}: la hora ya ha pasado, no se programa"); continue
+            if en_cola_ya(en_cola, c['id'], v['fecha'], f'{cuando:%H:%M}'):
                 print(f"⏭ {v['fecha']} {servicio}: ya había un vídeo en cola ese día"); continue
             entrada = {'channelId': c['id'], 'text': texto, 'schedulingType': 'automatic', 'mode': 'customScheduled',
                        'dueAt': cuando.astimezone(ZoneInfo('UTC')).strftime('%Y-%m-%dT%H:%M:%S.000Z'),
@@ -129,7 +125,8 @@ def main():
             resultado.append({'fecha': v['fecha'], 'red': servicio, 'ok': ok, 'detalle': r.get('post', {}).get('id') or r.get('message')})
             print(f"{'✔' if ok else '✖'} {v['fecha']} {servicio}: {resultado[-1]['detalle']}")
         if a.prueba:
-            print(f"(prueba) {v['fecha']} {cuando:%H:%M} → {url}\n  {v['titulo']}")
+            horas = ', '.join(f"{r} {m:%H:%M}" if (m := momento(r, dia, hh, mm)) else f'{r} descansa' for r in REDES)
+            print(f"(prueba) {v['fecha']} {horas} → {url}\n  {v['titulo']}")
     # Comprobación final: leer la cola de Buffer y exigir que TODO lo esperado (cada día × cada red) esté de verdad programado.
     if chs and not a.prueba:
         cola = ya_programados(chs)
@@ -139,11 +136,11 @@ def main():
                 if not v.get('ok'):
                     continue
                 dia = dt.date.fromisoformat(v['fecha'])
-                h, mi = hora_de(dia, hh, mm)
-                if dt.datetime(dia.year, dia.month, dia.day, h, mi, tzinfo=ZoneInfo('Europe/Madrid')) < ahora + dt.timedelta(minutes=3):
-                    continue
                 for servicio, c in chs.items():
-                    if (c['id'], v['fecha'], f'{h:02d}:{mi:02d}') not in cola:
+                    cuando = momento(servicio, dia, hh, mm)
+                    if cuando is None or cuando < ahora + dt.timedelta(minutes=3):
+                        continue
+                    if not en_cola_ya(cola, c['id'], v['fecha'], f'{cuando:%H:%M}'):
                         resultado.append({'fecha': v['fecha'], 'red': servicio, 'ok': False, 'detalle': 'no aparece en la cola de Buffer'})
                         print(f"✖ COMPROBACIÓN: {v['fecha']} {servicio} NO está en la cola de Buffer")
     json.dump(resultado, open(os.path.join(os.path.dirname(a.tirada), 'programados.json'), 'w'), ensure_ascii=False, indent=2)

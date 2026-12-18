@@ -16,7 +16,7 @@ on:
 permissions:
   contents: write
   issues: write
-
+  actions: write        # para arrancar la fábrica en cuanto están todos los guiones
 
 jobs:
   guardar:
@@ -54,3 +54,16 @@ jobs:
             git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 12 + 4))
           done
           exit 1
+      # Con el último guion de la semana se arranca la fábrica AL MOMENTO, sin depender del reloj de GitHub (que llega a retrasarse 20 h).
+      - name: ¿Están ya todos?
+        id: todos
+        if: github.event.action == 'efemeride' || github.event.action == 'documental'
+        run: TZ=Europe/Madrid python -m nutria.plan llegada ${{ github.event.action }}
+      - name: Arrancar la fábrica
+        if: steps.todos.outputs.hacer == 'si'
+        run: |
+          if [ "${{ github.event.action }}" = "efemeride" ]; then
+            gh workflow run tirada.yml --ref main -f desde=${{ steps.todos.outputs.lunes }} -f dias=7 -f publicar=true
+          else
+            gh workflow run docu-diario.yml --ref main -f fecha=${{ steps.todos.outputs.lunes }} -f publicar=true
+          fi

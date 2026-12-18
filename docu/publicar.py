@@ -45,6 +45,10 @@ def main():
     if cuando < dt.datetime.now(ZoneInfo('Europe/Madrid')) + dt.timedelta(minutes=10):
         sys.exit('La hora de publicación ya ha pasado')
     chs = canales()
+    if v.get('idioma', 'es') == 'es' and os.environ.get('DOCU_YOUTUBE_ES') != '1':
+        # Buffer gratis solo deja 1 vídeo cada 24 h en YouTube y ese hueco es de la efeméride. The Red Otter solo saca documentales: ahí sí va.
+        if chs.pop('youtube', None):
+            print('⏭ youtube: ese hueco es de la efeméride (límite de 1 vídeo cada 24 h)')
     en_cola = ya_programados(chs)
     malos = []
     for servicio, c in chs.items():

@@ -2,23 +2,23 @@
 
 ## Qué pasa cada semana, sin que nadie toque nada
 
-| Cuándo | Quién | Qué hace |
+| Cuándo (hora de invierno) | Quién | Qué hace |
 |---|---|---|
-| Lunes 06:00 (07:00 en verano) | GitHub Actions | Arranca solo el flujo «Tirada semanal» |
-| | Wikipedia | Da los hechos de cada día, de lunes a domingo |
-| | Gemini (gratis) | Un modelo elige el hecho, otro escribe el guion y otro comprueba que no hay datos inventados |
-| | Wikimedia Commons | Fotos reales y libres del tema |
-| | edge-tts + ffmpeg | Voz, subtítulos palabra a palabra y montaje vertical |
-| | Control de calidad | Rechaza vídeos con silencios, saltos de audio, imagen negra o duración rara |
-| | GitHub Pages | Aloja los vídeos en una dirección pública |
-| | Buffer | Recibe los 7 vídeos programados a las 13:30, uno por día, en TikTok, YouTube e Instagram |
-| | Correo | Llega el resumen de la semana (o el aviso de fallo) a lanutriarojaz@gmail.com |
-| Cada día 13:30 | Buffer | Publica el vídeo del día en las 3 redes |
+| Sábado 15:00 y domingo 05:00 | GitHub | Deja listos los encargos de la semana siguiente |
+| Domingo 20:00 y 20:30 | Atajo del iPhone + ChatGPT | Escribe los 7 guiones de efemérides y los 3 de documentales |
+| Nada más llegar el último guion | GitHub | Fabrica las efemérides de la semana y el documental del lunes |
+| Domingo 22:07, lunes 01:37 y cada madrugada | GitHub | Red de seguridad: hace solo los días que falten (Gemini, si no hay guion) |
+| Martes y jueves, 3 turnos | GitHub | Fabrica el documental del día siguiente |
+| Cada día 13:30 | Buffer | Efeméride en TikTok e Instagram |
+| Cada día, de 13:30 a 15:55 | Buffer | Efeméride en YouTube, 5 minutos más tarde cada día; un día de descanso cada 30 |
+| Lunes, miércoles y viernes 19:00 | Buffer | Documental: TikTok e Instagram (La Nutria Roja) y las 3 redes de The Red Otter |
 
-## Qué NO interviene
+## Qué pasa si algo falla
 
-- Claude: nada. Solo hizo falta para construirlo. Volvería a hacer falta solo para cambiar algo o arreglar una avería.
-- ChatGPT, Codex, tu Mac, tu PC y tu iPhone: nada. Pueden estar apagados.
+- **No hay iPhone o falla el atajo:** lo escribe Gemini.
+- **GitHub se retrasa:** lo hace otro turno; los documentales se fabrican la víspera.
+- **Un día sale mal:** se reintenta cada madrugada solo ese día.
+- **YouTube rechaza por el límite:** no se reintenta tarde, porque tumbaría el del día siguiente.
 
 ## Coste: 0 €
 

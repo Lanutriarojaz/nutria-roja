@@ -1,10 +1,12 @@
 name: Documentales (encargos para ChatGPT)
 
-# Cada domingo por la tarde deja 3 encargos (lunes, miércoles y viernes de la semana siguiente) en docu/encargos/1-3.txt.
+# Cada fin de semana deja 3 encargos (lunes, miércoles y viernes de la semana siguiente) en docu/encargos/1-3.txt.
 # El atajo del iPhone se los pasa a ChatGPT por la noche y los guiones llegan por «documental» a ideas.yml.
 on:
   schedule:
-    - cron: '0 17 * * 0'
+    # Sábado y domingo de madrugada: si GitHub se retrasa horas, los encargos siguen listos antes de las 20:00 del domingo (hora del atajo).
+    - cron: '11 14 * * 6'
+    - cron: '11 4 * * 0'
   workflow_dispatch:
     inputs:
       desde:
@@ -23,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Preparar los 3 encargos
-        run: python -m docu.encargos preparar ${{ inputs.desde && format('--desde {0}', inputs.desde) || '' }}
+        run: python -m docu.encargos preparar ${{ inputs.desde && format('--desde {0}', inputs.desde) || '--si-falta' }}
       - name: Guardar
         run: |
           git config user.name nutria-bot && git config user.email bot@users.noreply.github.com

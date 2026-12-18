@@ -70,7 +70,7 @@ def informe(lunes):
     else:
         L += ['', '**Qué pasa con los que faltan:** ese día lo escribe Gemini de reserva (Efemérides y Documentales) y sale igualmente; '
                   'solo se pierde que lo escriba ChatGPT.',
-              'Si quieres recuperarlos, abre en el iPhone el atajo «Efemérides guiones» o «Documentales guiones» y pulsa ▶ antes del lunes a las 6:00.']
+              'Si quieres recuperarlos, abre en el iPhone el atajo «Efemérides guiones» o «Documentales guiones» y pulsa ▶ esta misma noche: en cuanto llegan, se fabrican solos. Los días que ya estén hechos no cambian.']
     titulo = (f"{'✅' if todo else '⚠️'} Guiones de la semana del {lunes.day}/{lunes.month}: "
               f"Efemérides {ok_e}/{len(efe)} · Documentales {ok_d}/{len(doc)}")
     return titulo, '\n'.join(L) + '\n', todo
@@ -82,7 +82,7 @@ def main():
     ap.add_argument('--informe', default='informe-chequeo.md')
     a = ap.parse_args()
     hoy = dt.date.today()
-    lunes = dt.date.fromisoformat(a.lunes) if a.lunes else hoy + dt.timedelta(days=(7 - hoy.weekday()) % 7 or 7)
+    lunes = dt.date.fromisoformat(a.lunes) if a.lunes else (hoy if hoy.weekday() == 0 else hoy + dt.timedelta(days=7 - hoy.weekday()))   # si GitHub lo lanza tarde, ya es lunes
     titulo, texto, todo = informe(lunes)
     open(a.informe, 'w').write(texto)
     print(titulo); print(texto)

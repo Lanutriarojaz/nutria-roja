@@ -4,7 +4,7 @@ name: Vigilante de envios
 # y SOLO si sigue fallando manda un correo. Si todo salio, silencio.
 on:
   schedule:
-    - cron: '20 13 * * *'
+    - cron: '17 15 * * *'       # la efeméride de YouTube puede salir hasta las 15:55
     - cron: '40 18 * * 1,3,5'
   workflow_dispatch:
 

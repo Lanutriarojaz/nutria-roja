@@ -1,10 +1,10 @@
 name: Chequeo del domingo (¿han llegado los guiones?)
 
-# Cada domingo a las 22:30 (Madrid, invierno) mira si ChatGPT ha mandado los guiones de la semana que empieza el lunes
+# Cada domingo a las 21:07 (Madrid, invierno) mira si ChatGPT ha mandado los guiones de la semana que empieza el lunes
 # y te manda un correo SOLO si falta alguno (si todo llegó, silencio). Solo cuenta ficheros: no usa ninguna IA ni gasta cuota de nada.
 on:
   schedule:
-    - cron: '30 21 * * 0'
+    - cron: '7 20 * * 0'
   workflow_dispatch:
     inputs:
       lunes:
