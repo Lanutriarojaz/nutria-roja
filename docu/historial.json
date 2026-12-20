@@ -76,5 +76,11 @@
   "topic_id": "silencio-de-la-nieve",
   "titulo": "El secreto del silencio de la nieve",
   "autor": "gemini"
+ },
+ {
+  "fecha": "2026-12-21",
+  "topic_id": "luna-sonrie-halo",
+  "titulo": "El secreto del halo lunar",
+  "autor": "chatgpt"
  }
 ]
