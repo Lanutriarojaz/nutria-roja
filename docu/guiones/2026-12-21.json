@@ -1,0 +1,83 @@
+{
+ "fecha": "2026-12-21",
+ "topic_id": "luna-sonrie-halo",
+ "categoria": "naturaleza|ciencia|mundo",
+ "pregunta": "¿Por qué a veces la Luna tiene un aro?",
+ "titulo": "El secreto del halo lunar",
+ "escenas": [
+  {
+   "n": 1,
+   "locucion": "¿Por qué a veces la Luna tiene un aro? Parece un dibujo en el cielo.",
+   "busqueda_en": "moon halo night",
+   "alternativa_en": "moon ice ring",
+   "texto_pantalla": "Halo lunar"
+  },
+  {
+   "n": 2,
+   "locucion": "Ese círculo brillante se llama halo lunar, y no es magia.",
+   "busqueda_en": "full moon clouds",
+   "alternativa_en": "bright moon sky",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 3,
+   "locucion": "Se forma cuando la luz de la Luna atraviesa nubes altas hechas de cristales de hielo.",
+   "busqueda_en": "cirrus clouds sky",
+   "alternativa_en": "ice clouds sunset",
+   "texto_pantalla": "Nubes altas"
+  },
+  {
+   "n": 4,
+   "locucion": "Estos cristales actúan como diminutos prismas que desvían la luz en un ángulo de 22 grados.",
+   "busqueda_en": "ice crystals closeup",
+   "alternativa_en": "snowflakes macro",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 5,
+   "locucion": "Por eso siempre vemos el halo con el mismo tamaño y nunca pegado a la Luna.",
+   "busqueda_en": "moon halo winter",
+   "alternativa_en": "night halo sky",
+   "texto_pantalla": "22 grados"
+  },
+  {
+   "n": 6,
+   "locucion": "El halo puede anunciar la llegada de un frente húmedo, porque esas nubes altas viajan por delante de las tormentas.",
+   "busqueda_en": "storm clouds approach",
+   "alternativa_en": "cirrus sky storm",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 7,
+   "locucion": "Así que la próxima vez que veas un aro en torno a la Luna, estás mirando hielo flotando a 8 kilómetros de altura.",
+   "busqueda_en": "moon shining clouds",
+   "alternativa_en": "night sky clouds",
+   "texto_pantalla": "Hielo en el cielo"
+  }
+ ],
+ "fuentes": [
+  {
+   "afirmacion": "Los halos lunares se forman por la refracción de la luz en cristales de hielo a 22 grados.",
+   "titulo": "Halo",
+   "url": "https://es.wikipedia.org/wiki/Halo_(meteorol%C3%B3gico)",
+   "editor": "Wikipedia"
+  },
+  {
+   "afirmacion": "Los cirros preceden a frentes cálidos y pueden anunciar cambios meteorológicos.",
+   "titulo": "Cirrus Clouds",
+   "url": "https://www.noaa.gov/education/resource-collections/weather-atmosphere/cirrus-clouds",
+   "editor": "NOAA"
+  }
+ ],
+ "metadatos": {
+  "titulo": "Por qué la Luna a veces tiene un halo",
+  "descripcion": "Ese aro brillante alrededor de la Luna se forma por hielo en las nubes altas. Descubre el secreto en un minuto.",
+  "hashtags": [
+   "#LaNutriaRoja",
+   "#Luna",
+   "#Cielo"
+  ]
+ },
+ "riesgos": [],
+ "autor": "chatgpt"
+}
