@@ -1,0 +1,84 @@
+{
+ "fecha": "2026-12-23",
+ "topic_id": "pingüinos-tobogan-hielo",
+ "categoria": "naturaleza",
+ "pregunta": "¿Por qué los pingüinos se deslizan por el hielo?",
+ "titulo": "El secreto del tobogán de los pingüinos",
+ "escenas": [
+  {
+   "n": 1,
+   "locucion": "¿Por qué los pingüinos se deslizan por el hielo? Parece un juego, pero es pura estrategia.",
+   "busqueda_en": "penguin sliding ice",
+   "alternativa_en": "penguins snow",
+   "texto_pantalla": "¿Juego o estrategia?"
+  },
+  {
+   "n": 2,
+   "locucion": "Este movimiento tiene un nombre: tobogán o 'tobogganing'.",
+   "busqueda_en": "penguin toboggan",
+   "alternativa_en": "penguin belly slide",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 3,
+   "locucion": "Los pingüinos lo usan para desplazarse rápido sobre la nieve y ahorrar energía.",
+   "busqueda_en": "penguin snow landscape",
+   "alternativa_en": "antarctic ice field",
+   "texto_pantalla": "Ahorro de energía"
+  },
+  {
+   "n": 4,
+   "locucion": "Caminar sobre hielo grueso es lento y agotador para sus patas cortas.",
+   "busqueda_en": "penguin walking ice",
+   "alternativa_en": "penguin on snow",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 5,
+   "locucion": "Al deslizarse sobre el vientre, usan sus alas y patas para impulsarse como remos.",
+   "busqueda_en": "penguin swimming ice",
+   "alternativa_en": "penguin belly snow motion",
+   "texto_pantalla": "Impulso con alas"
+  },
+  {
+   "n": 6,
+   "locucion": "Así recorren largas distancias con menos esfuerzo y evitan el viento frontal.",
+   "busqueda_en": "antarctica blizzard penguin",
+   "alternativa_en": "snow wind landscape",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 7,
+   "locucion": "Lo que parece un juego es en realidad una adaptación perfecta para sobrevivir en el hielo.",
+   "busqueda_en": "penguin group ice",
+   "alternativa_en": "penguin colony snow",
+   "texto_pantalla": "Adaptación perfecta"
+  }
+ ],
+ "fuentes": [
+  {
+   "afirmacion": "Los pingüinos usan el tobogganing para desplazarse rápido y ahorrar energía en la nieve.",
+   "titulo": "Penguin locomotion",
+   "url": "https://www.britannica.com/animal/penguin",
+   "editor": "Encyclopaedia Britannica"
+  },
+  {
+   "afirmacion": "El tobogganing combina deslizamiento sobre el vientre y propulsión con alas y patas.",
+   "titulo": "Penguins: Life on the Ice",
+   "url": "https://www.nationalgeographic.com/animals/birds/facts/penguins",
+   "editor": "National Geographic"
+  }
+ ],
+ "metadatos": {
+  "titulo": "Por qué los pingüinos se deslizan por el hielo",
+  "descripcion": "Lo que parece un juego es la mejor estrategia de los pingüinos para moverse en el hielo sin gastar energía.",
+  "hashtags": [
+   "#LaNutriaRoja",
+   "#Pingüinos",
+   "#Naturaleza",
+   "#Animales"
+  ]
+ },
+ "riesgos": [],
+ "autor": "chatgpt"
+}
