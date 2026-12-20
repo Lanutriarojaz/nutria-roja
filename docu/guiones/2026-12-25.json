@@ -1,0 +1,84 @@
+{
+ "fecha": "2026-12-25",
+ "topic_id": "olas-sonido-lejano",
+ "categoria": "naturaleza",
+ "pregunta": "¿Por qué el mar ruge a lo lejos?",
+ "titulo": "El secreto del rugido del mar",
+ "escenas": [
+  {
+   "n": 1,
+   "locucion": "¿Por qué el mar ruge a lo lejos? Ese murmullo profundo nunca se calla.",
+   "busqueda_en": "ocean waves",
+   "alternativa_en": "sea coast",
+   "texto_pantalla": "El rugido del mar"
+  },
+  {
+   "n": 2,
+   "locucion": "El sonido nace cuando las olas chocan entre sí y contra el fondo marino.",
+   "busqueda_en": "waves crashing",
+   "alternativa_en": "sea foam",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 3,
+   "locucion": "Cada choque envía burbujas de aire al agua, que vibran como diminutos tambores.",
+   "busqueda_en": "underwater bubbles",
+   "alternativa_en": "sea surface bubbles",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 4,
+   "locucion": "Ese rugido viaja mejor bajo el agua, que conduce el sonido cuatro veces más rápido que el aire.",
+   "busqueda_en": "underwater ocean",
+   "alternativa_en": "deep sea",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 5,
+   "locucion": "Al salir a la superficie, el viento lo atrapa y lo lleva a la costa.",
+   "busqueda_en": "windy ocean",
+   "alternativa_en": "coastal wind",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 6,
+   "locucion": "Por eso, incluso en calma, el mar parece hablar desde lejos.",
+   "busqueda_en": "calm sea",
+   "alternativa_en": "distant ocean",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 7,
+   "locucion": "Escuchar ese rugido es oír millones de burbujas estallando, una sinfonía natural escondida en el agua.",
+   "busqueda_en": "ocean sunset waves",
+   "alternativa_en": "coastal landscape",
+   "texto_pantalla": "Una sinfonía natural"
+  }
+ ],
+ "fuentes": [
+  {
+   "afirmacion": "Las burbujas producidas por olas rompiendo generan el rugido marino",
+   "titulo": "Ocean Acoustics Explained",
+   "url": "https://oceanservice.noaa.gov/facts/ocean-sound.html",
+   "editor": "NOAA"
+  },
+  {
+   "afirmacion": "El sonido viaja cuatro veces más rápido en el agua que en el aire",
+   "titulo": "How Sound Travels in Water",
+   "url": "https://www.nationalgeographic.com/science/article/sound-in-water",
+   "editor": "National Geographic"
+  }
+ ],
+ "metadatos": {
+  "titulo": "¿Por qué el mar ruge incluso a lo lejos?",
+  "descripcion": "El rugido del mar es el eco de millones de burbujas estallando bajo las olas. Descubre su secreto.",
+  "hashtags": [
+   "#LaNutriaRoja",
+   "#Océano",
+   "#Naturaleza",
+   "#Sonido"
+  ]
+ },
+ "riesgos": [],
+ "autor": "chatgpt"
+}
