@@ -82,5 +82,11 @@
   "topic_id": "luna-sonrie-halo",
   "titulo": "El secreto del halo lunar",
   "autor": "chatgpt"
+ },
+ {
+  "fecha": "2026-12-23",
+  "topic_id": "rana-silvatica-anticongelante",
+  "titulo": "El secreto de la rana que sobrevive congelada",
+  "autor": "gemini"
  }
 ]
