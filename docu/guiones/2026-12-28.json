@@ -1,0 +1,83 @@
+{
+ "fecha": "2026-12-28",
+ "topic_id": "luna-sonriente-ilusion-optica",
+ "categoria": "ciencia",
+ "pregunta": "¿Por qué la Luna sonríe?",
+ "titulo": "El secreto de la Luna sonriente",
+ "escenas": [
+  {
+   "n": 1,
+   "locucion": "¿Por qué la Luna sonríe? No es magia, es geometría celeste.",
+   "busqueda_en": "crescent moon night",
+   "alternativa_en": "moon sky stars",
+   "texto_pantalla": "Luna sonriente"
+  },
+  {
+   "n": 2,
+   "locucion": "A veces vemos la Luna en forma de sonrisa, con los cuernos hacia arriba.",
+   "busqueda_en": "crescent moon horizon",
+   "alternativa_en": "night sky moon",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 3,
+   "locucion": "Esto solo ocurre cuando la Luna está en fase creciente o menguante muy fina.",
+   "busqueda_en": "thin crescent moon",
+   "alternativa_en": "slim moon",
+   "texto_pantalla": "Crespo lunar"
+  },
+  {
+   "n": 4,
+   "locucion": "Para que parezca una sonrisa, el Sol debe estar muy por debajo del horizonte, cerca del ecuador celeste.",
+   "busqueda_en": "sunset horizon sky",
+   "alternativa_en": "twilight landscape",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 5,
+   "locucion": "La luz del Sol ilumina la parte inferior de la Luna, y la curva se levanta como una boca feliz.",
+   "busqueda_en": "moon over ocean night",
+   "alternativa_en": "crescent moon water",
+   "texto_pantalla": "Luz solar baja"
+  },
+  {
+   "n": 6,
+   "locucion": "Este efecto es más visible en los trópicos, donde el camino del Sol es casi vertical.",
+   "busqueda_en": "tropical night sky",
+   "alternativa_en": "starry sky tropics",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 7,
+   "locucion": "Así que la próxima vez que la Luna sonría, recuerda: es el Sol jugando con la perspectiva.",
+   "busqueda_en": "moon night landscape",
+   "alternativa_en": "starry night moon",
+   "texto_pantalla": "Perspectiva solar"
+  }
+ ],
+ "fuentes": [
+  {
+   "afirmacion": "La orientación del creciente lunar depende de la posición del Sol respecto al horizonte.",
+   "titulo": "Why does the Moon sometimes look like a smile?",
+   "url": "https://science.nasa.gov/moon/why-moon-smiles/",
+   "editor": "NASA"
+  },
+  {
+   "afirmacion": "En latitudes tropicales, la Luna creciente puede parecer horizontal, creando una forma de sonrisa.",
+   "titulo": "Crescent Moon Orientation",
+   "url": "https://earthsky.org/moon/crescent-moon-smile-orientation/",
+   "editor": "EarthSky"
+  }
+ ],
+ "metadatos": {
+  "titulo": "Por qué la Luna a veces sonríe en el cielo",
+  "descripcion": "Descubre cómo la posición del Sol hace que la Luna parezca dibujar una sonrisa en la noche.",
+  "hashtags": [
+   "#LaNutriaRoja",
+   "#Luna",
+   "#Astronomía"
+  ]
+ },
+ "riesgos": [],
+ "autor": "chatgpt"
+}
