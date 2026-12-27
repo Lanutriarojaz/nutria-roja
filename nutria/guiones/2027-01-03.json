@@ -1,0 +1,47 @@
+{
+ "fecha": "2027-01-03",
+ "año": 2009,
+ "hecho": "se crea el bloque génesis y empieza a funcionar la red Bitcoin",
+ "articulo": "Bitcoin",
+ "sujeto": "ordenador minando Bitcoin en 2009",
+ "detalles_clave": "ordenadores antiguos, capturas de código o terminal, logo inicial de Bitcoin; no usar criptomonedas modernas ni exchanges",
+ "gancho": "El primer bloque de Bitcoin cambió el dinero para siempre",
+ "frases": [
+  "Un día como hoy, 3 de enero de 2009, nació Bitcoin.",
+  "Ese día se minó el bloque génesis, el primero de toda la red.",
+  "Su creador, bajo el seudónimo Satoshi Nakamoto, lo hizo desde un ordenador común.",
+  "Nadie imaginaba que esa prueba digital acabaría moviendo miles de millones.",
+  "El bloque inicial incluso incluye un mensaje oculto sobre la crisis financiera."
+ ],
+ "pregunta": "¿Tú habrías guardado ese primer Bitcoin?",
+ "titulo": "3 de enero de 2009: así nació Bitcoin 💻",
+ "descripcion": "Bitcoin y el bloque génesis que lo empezó todo. El primer bloque minado cambió nuestra idea de dinero. #historia #undiacomohoy #curiosidades #Bitcoin #tecnología",
+ "busquedas": [
+  "Bitcoin genesis block 2009 computer",
+  "Satoshi Nakamoto code 2009",
+  "Bitcoin mining early setup"
+ ],
+ "plan_b": {
+  "año": 2006,
+  "hecho": "Internet alcanza los 1100 millones de usuarios en todo el mundo",
+  "articulo": "Internet",
+  "sujeto": "ordenadores y personas usando Internet en 2006",
+  "detalles_clave": "cibercafés, pantallas con exploradores antiguos, estética años 2000, no smartphones modernos",
+  "gancho": "Cuando Internet llegó a una de cada siete personas",
+  "frases": [
+   "Un día como hoy, 3 de enero de 2006, Internet batió récords.",
+   "Ese día se calculó que 1100 millones de personas ya estaban conectadas.",
+   "Era apenas una de cada siete personas del planeta.",
+   "La mayoría entraba desde ordenadores de sobremesa y cibercafés.",
+   "Hoy parece poca cosa, pero entonces era la mayor red de la historia."
+  ],
+  "pregunta": "¿Recuerdas tu primer día conectado a Internet?",
+  "titulo": "3 de enero de 2006: Internet llega a 1100 millones 🌐",
+  "descripcion": "Internet superó los 1100 millones de usuarios. Así empezó la gran red global. #historia #undiacomohoy #curiosidades #Internet #tecnología",
+  "busquedas": [
+   "Internet cafe 2006 computers",
+   "people using Internet 2006",
+   "early 2000s desktop computer browsing"
+  ]
+ }
+}
