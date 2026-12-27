@@ -1,0 +1,84 @@
+{
+ "fecha": "2027-01-01",
+ "topic_id": "olas-sonido-bajo",
+ "categoria": "naturaleza|ciencia|mundo",
+ "pregunta": "¿Por qué el océano suena grave?",
+ "titulo": "El secreto del rumor del océano",
+ "escenas": [
+  {
+   "n": 1,
+   "locucion": "¿Por qué el océano suena grave? Ese murmullo profundo parece no acabar nunca.",
+   "busqueda_en": "ocean waves",
+   "alternativa_en": "sea coast",
+   "texto_pantalla": "Océano grave"
+  },
+  {
+   "n": 2,
+   "locucion": "La clave está en cómo rompen las olas y en el tamaño del agua que se mueve.",
+   "busqueda_en": "breaking waves",
+   "alternativa_en": "ocean foam",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 3,
+   "locucion": "Cuando una ola estalla, millones de burbujas de aire quedan atrapadas bajo el agua.",
+   "busqueda_en": "wave splash underwater",
+   "alternativa_en": "ocean bubbles",
+   "texto_pantalla": "Burbujas"
+  },
+  {
+   "n": 4,
+   "locucion": "Esas burbujas vibran como diminutos tambores, creando sonidos muy bajos.",
+   "busqueda_en": "underwater bubbles",
+   "alternativa_en": "ocean sound",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 5,
+   "locucion": "Las ondas graves viajan lejos y se mezclan entre sí, dando ese murmullo continuo.",
+   "busqueda_en": "ocean horizon",
+   "alternativa_en": "sea waves calm",
+   "texto_pantalla": "Murmullo"
+  },
+  {
+   "n": 6,
+   "locucion": "Si el mar está agitado, más burbujas y más sonido grave se producen.",
+   "busqueda_en": "stormy sea",
+   "alternativa_en": "rough ocean",
+   "texto_pantalla": ""
+  },
+  {
+   "n": 7,
+   "locucion": "Así, el rumor profundo del océano es en realidad el eco de burbujas diminutas.",
+   "busqueda_en": "sunset ocean",
+   "alternativa_en": "sea landscape",
+   "texto_pantalla": "Eco de burbujas"
+  }
+ ],
+ "fuentes": [
+  {
+   "afirmacion": "Las burbujas atrapadas por las olas generan sonidos graves que componen el murmullo del océano.",
+   "titulo": "Ocean Sounds and Bubbles",
+   "url": "https://oceanservice.noaa.gov/facts/ocean-sounds.html",
+   "editor": "NOAA"
+  },
+  {
+   "afirmacion": "Las burbujas submarinas son responsables de la mayor parte del ruido de fondo del océano.",
+   "titulo": "Natural Ocean Sound",
+   "url": "https://www.nationalgeographic.com/environment/article/ocean-noise",
+   "editor": "National Geographic"
+  }
+ ],
+ "metadatos": {
+  "titulo": "¿Por qué el océano suena tan grave?",
+  "descripcion": "El murmullo del mar nace de millones de burbujas que vibran bajo el agua. Así suena el océano.",
+  "hashtags": [
+   "#LaNutriaRoja",
+   "#Océano",
+   "#Naturaleza",
+   "#Ciencia"
+  ]
+ },
+ "riesgos": [],
+ "autor": "chatgpt"
+}
