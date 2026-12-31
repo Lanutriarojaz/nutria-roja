@@ -1,0 +1,22 @@
+name: Medir límites de YouTube en Buffer (solo lectura)
+
+# Enseña el límite que Buffer aplica a cada canal de YouTube y a qué hora salió de verdad cada vídeo. No cambia nada.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  limites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests cryptography
+      - env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY_EN: ${{ secrets.BUFFER_API_KEY_EN }}
+        run: python -m nutria.limites
