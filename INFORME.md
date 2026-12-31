@@ -42,6 +42,8 @@
 
 - Que Buffer pida reconectar una red (avisa por correo; se hace en buffer.com con dos clics).
 - Que Google, Buffer o las redes cambien sus condiciones.
+- Que Google pida volver a autorizar YouTube (llega un correo): abrir «AUTORIZAR YOUTUBE» en el escritorio y seguir los pasos.
+- Los avisos ya resueltos conviene cerrarlos en GitHub: mientras uno siga abierto, no se manda otro correo con el mismo título.
 
 ## Controles manuales (opcionales)
 
