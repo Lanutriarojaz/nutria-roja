@@ -106,5 +106,11 @@
   "topic_id": "secreto-sueno-tiburon-blanco",
   "titulo": "El secreto del sueño de los tiburones",
   "autor": "gemini"
+ },
+ {
+  "fecha": "2027-01-01",
+  "topic_id": "olas-sonido-bajo",
+  "titulo": "El secreto del rumor del océano",
+  "autor": "chatgpt"
  }
 ]
