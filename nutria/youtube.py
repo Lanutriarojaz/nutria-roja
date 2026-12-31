@@ -19,6 +19,7 @@ API = 'https://www.googleapis.com/youtube/v3'
 SUBIDA = 'https://www.googleapis.com/upload/youtube/v3/videos'
 CANALES = {'es': ('La Nutria Roja', 'UCYBRd4-WO871UN7Yqn-nSPg'), 'en': ('The Red Otter', 'UCu6T5HbDJiAp3Q1nHeVjufw')}
 DIAS = 8
+ESTRENO = dt.datetime(2026, 12, 31, tzinfo=MADRID)            # lo anterior iba por Buffer: ni se sube ni se avisa
 
 
 class Permiso(Exception):
@@ -105,7 +106,7 @@ def pendientes(tirada, docus, extra=()):
             out.append({**v, 'canal': idioma, 'clave': clave, 'archivo': v.get('archivo') or clave + '.mp4',
                         'cuando': ahora() if clave in extra else dt.datetime(f.year, f.month, f.day, 19, 0, tzinfo=MADRID), 'extra': clave in extra})
     t = ahora()
-    return [v for v in out if v['cuando'] and (v.get('extra') or t - dt.timedelta(hours=30) < v['cuando'] < t + dt.timedelta(days=DIAS))]
+    return [v for v in out if v['cuando'] and (v.get('extra') or max(t - dt.timedelta(hours=30), ESTRENO) < v['cuando'] < t + dt.timedelta(days=DIAS))]
 
 
 def ya_esta(v, videos):

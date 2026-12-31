@@ -168,3 +168,8 @@ def test_youtube_extra_sale_ya(monkeypatch):
     assert yt.pendientes([], [tib]) == []
     yt.procesar(yt.pendientes([], [tib], {'docu-en-2026-12-25'}), OAUTH, 'https://web')
     assert f.v['en'][0]['status']['privacyStatus'] == 'public'
+
+
+def test_youtube_ignora_lo_anterior_al_estreno(monkeypatch):
+    preparar(monkeypatch, a(2026, 12, 31, 11, 0))
+    assert [v['fecha'] for v in yt.pendientes([{'ok': True, 'fecha': f, 'titulo': 't', 'descripcion': ''} for f in ('2026-12-30', '2026-12-31')], [])] == ['2026-12-31']
