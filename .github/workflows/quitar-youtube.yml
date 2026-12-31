@@ -1,0 +1,29 @@
+name: Quitar YouTube de la cola de Buffer
+
+on:
+  workflow_dispatch:
+    inputs:
+      fechas:
+        description: 'Días (AAAA-MM-DD, separados por espacios)'
+        required: true
+      borrar:
+        description: 'Quitarlos de verdad (si no, solo enseña)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  quitar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          FECHAS: ${{ inputs.fechas }}
+        run: python -m nutria.quitar_youtube ${{ inputs.borrar && '--borrar' || '' }} $FECHAS

@@ -1,4 +1,4 @@
-"""Programa la tirada en Buffer (TikTok, YouTube Shorts, Instagram Reels), un vídeo por día a la hora fijada.
+"""Programa la tirada en Buffer (TikTok e Instagram Reels), un vídeo por día a la hora fijada. YouTube NO va por Buffer: ver nutria/youtube.py.
 Uso: BUFFER_API_KEY=... MEDIA_BASE=https://raw.githubusercontent.com/<usuario>/<repo>/media \
      python -m nutria.publicar salida/tirada.json [--hora 13:30] [--prueba]"""
 import argparse
@@ -14,7 +14,7 @@ import requests
 from .horario import es_efemeride, momento
 
 API = 'https://api.buffer.com'
-REDES = ('tiktok', 'youtube', 'instagram')
+REDES = ('tiktok', 'instagram')                    # Buffer gratis dejó de publicar en YouTube el 29-dic-2026
 
 
 def gql(query, variables=None):
@@ -68,9 +68,6 @@ CREAR = '''mutation($input: CreatePostInput!) { createPost(input: $input) {
 
 
 def metadatos(servicio, v):
-    if servicio == 'youtube':
-        return {'youtube': {'title': v['titulo'][:100], 'categoryId': '27', 'privacy': 'public',
-                            'madeForKids': False, 'notifySubscribers': True}}
     if servicio == 'instagram':
         return {'instagram': {'type': 'reel', 'shouldShareToFeed': True}}
     if servicio == 'tiktok':
@@ -106,8 +103,6 @@ def main():
         texto = v['descripcion']
         for servicio, c in chs.items():
             cuando = momento(servicio, dia, hh, mm)
-            if cuando is None:
-                print(f"⏭ {v['fecha']} {servicio}: día de descanso (límite de 1 vídeo cada 24 h)"); continue
             if cuando < dt.datetime.now(ZoneInfo('Europe/Madrid')) + dt.timedelta(minutes=3):
                 print(f"⏭ {v['fecha']} {servicio}: la hora ya ha pasado, no se programa"); continue
             if en_cola_ya(en_cola, c['id'], v['fecha'], f'{cuando:%H:%M}'):
@@ -125,7 +120,7 @@ def main():
             resultado.append({'fecha': v['fecha'], 'red': servicio, 'ok': ok, 'detalle': r.get('post', {}).get('id') or r.get('message')})
             print(f"{'✔' if ok else '✖'} {v['fecha']} {servicio}: {resultado[-1]['detalle']}")
         if a.prueba:
-            horas = ', '.join(f"{r} {m:%H:%M}" if (m := momento(r, dia, hh, mm)) else f'{r} descansa' for r in REDES)
+            horas = ', '.join(f"{r} {momento(r, dia, hh, mm):%H:%M}" for r in REDES)
             print(f"(prueba) {v['fecha']} {horas} → {url}\n  {v['titulo']}")
     # Comprobación final: leer la cola de Buffer y exigir que TODO lo esperado (cada día × cada red) esté de verdad programado.
     if chs and not a.prueba:
@@ -138,7 +133,7 @@ def main():
                 dia = dt.date.fromisoformat(v['fecha'])
                 for servicio, c in chs.items():
                     cuando = momento(servicio, dia, hh, mm)
-                    if cuando is None or cuando < ahora + dt.timedelta(minutes=3):
+                    if cuando < ahora + dt.timedelta(minutes=3):
                         continue
                     if not en_cola_ya(cola, c['id'], v['fecha'], f'{cuando:%H:%M}'):
                         resultado.append({'fecha': v['fecha'], 'red': servicio, 'ok': False, 'detalle': 'no aparece en la cola de Buffer'})

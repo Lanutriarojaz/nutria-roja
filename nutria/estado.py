@@ -40,7 +40,7 @@ def main():
                         print(f"- {'❌' if estado == 'error' else '✅'} {ids[n['channelId']]} {f:%d/%m %H:%M}  {msg}" if f else f"- {estado} {ids[n['channelId']]}")
         except Exception as ex:
             print(f'- (no pude leer «{estado}»: {str(ex)[:150]})')
-    faltan = [r for r in ('tiktok', 'youtube', 'instagram') if r not in chs]
+    faltan = [r for r in ('tiktok', 'instagram') if r not in chs]
     if faltan:
         print(f"- ⚠️ Canales desconectados o en pausa: {', '.join(faltan)}")
     print(f"\nMargen: {LIMITE_COLA - peor} huecos libres en la red más llena "

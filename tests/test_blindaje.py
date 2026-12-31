@@ -9,24 +9,9 @@ M = horario.MADRID
 D = dt.date
 
 
-def test_youtube_siempre_mas_de_24h():
-    ant, seguidos, descansos = None, 0, 0
-    for n in range(800):                                       # más de 2 años, con cambios de hora
-        m = horario.momento('youtube', D(2026, 12, 21) + dt.timedelta(days=n))
-        if m is None:
-            descansos += 1; continue
-        assert 12 * 60 + 30 <= m.hour * 60 + m.minute <= 17 * 60
-        if ant:
-            assert (m.astimezone(horario.UTC) - ant.astimezone(horario.UTC)) >= dt.timedelta(hours=24, minutes=5)
-        ant = m
-    assert descansos <= 800 / 30 + 1
-
-
-def test_enlace_con_lo_que_ya_esta_en_cola():
-    assert f"{horario.momento('youtube', D(2026, 12, 19)):%H:%M}" == '13:45'
-    assert f"{horario.momento('youtube', D(2026, 12, 20)):%H:%M}" == '13:30'
-    assert f"{horario.momento('youtube', D(2026, 12, 21)):%H:%M}" == '14:10'    # vale aunque el domingo 20 se mueva a mano a las 14:00
-    assert f"{horario.momento('tiktok', D(2026, 12, 22)):%H:%M}" == '13:30'
+def test_todas_las_redes_a_las_13_30():
+    for d in (D(2026, 12, 31), D(2027, 1, 4), D(2027, 7, 1)):
+        assert all(f"{horario.momento(r, d):%d %H:%M}" == f'{d:%d} 13:30' for r in ('youtube', 'tiktok', 'instagram'))
 
 
 def a(*x): return dt.datetime(*x, tzinfo=M)
@@ -80,27 +65,106 @@ class Buffer:
                 return {'createPost': {'message': 'maximum number of posts YouTube allows in a day (1)'}}
             s.cola.append((i['channelId'], i['dueAt'])); return {'createPost': {'post': {'id': 'x', 'dueAt': i['dueAt']}}}
         if 'channels' in q:
-            return {'channels': [{'id': r, 'name': r, 'service': r, 'isQueuePaused': False} for r in publicar.REDES]}
+            return {'channels': [{'id': r, 'name': r, 'service': r, 'isQueuePaused': False} for r in ('tiktok', 'youtube', 'instagram')]}
         if 'posts' in q:
             return {'posts': {'edges': [{'node': {'id': 'x', 'dueAt': d, 'channelId': c}} for c, d in s.cola]}}
         return {'account': {'organizations': [{'id': 'o', 'name': 'o'}]}}
 
 
-def test_publicar_dos_veces_no_duplica_y_el_documental_respeta_youtube(tmp_path, monkeypatch):
+def test_publicar_dos_veces_no_duplica_y_youtube_no_va_por_buffer(tmp_path, monkeypatch):
     from docu import encargos, publicar as dp
     b = Buffer(); monkeypatch.setattr(publicar, 'gql', b); monkeypatch.setattr(dp, 'gql', b)
     monkeypatch.setenv('MEDIA_BASE', 'https://x'); monkeypatch.setattr(encargos, 'HISTORIAL', str(tmp_path / 'h.json'))
     lunes = dt.date.today() + dt.timedelta(days=14 - dt.date.today().weekday())
     dias = [(lunes + dt.timedelta(days=n)).isoformat() for n in range(7)]
-    b.cola.append(('youtube', dias[1] + 'T12:45:00.000Z'))                              # uno que ya estaba en cola a otra hora
     t = tmp_path / 't.json'; t.write_text(json.dumps([{'ok': True, 'fecha': f, 'titulo': 't', 'descripcion': 'd'} for f in dias]))
     monkeypatch.setattr(sys, 'argv', ['x', str(t)])
     publicar.main(); n = len(b.cola); publicar.main()
-    yt = sum(horario.momento('youtube', dt.date.fromisoformat(f)) is not None for f in dias)
-    assert len(b.cola) == n and n in (14 + yt, 15 + yt)
-    for idioma, redes in (('es', 2), ('en', 3)):
+    assert len(b.cola) == n == 14 and {c for c, _ in b.cola} == {'tiktok', 'instagram'}
+    for idioma, redes in (('es', 2), ('en', 2)):
         c = Buffer(); monkeypatch.setattr(publicar, 'gql', c); monkeypatch.setattr(dp, 'gql', c)
         j = tmp_path / f'{idioma}.json'
         j.write_text(json.dumps({'ok': True, 'idioma': idioma, 'fecha': dias[0], 'titulo': 't', 'descripcion': 'd', 'topic_id': 'a', 'tema': 'a'}))
         monkeypatch.setattr(sys, 'argv', ['x', str(j)]); dp.main()
         assert len(c.cola) == redes
+
+
+class R:
+    def __init__(s, j=None, code=200, content=b'', headers=None): s.j, s.status_code, s.content, s.headers, s.text = j, code, content, headers or {}, str(j)
+    def json(s): return s.j
+    def raise_for_status(s):
+        if s.status_code >= 400: raise RuntimeError(s.status_code)
+
+
+class YouTube:
+    """Imita la API de YouTube: dos canales, subida en dos pasos y permiso que puede caducar."""
+    RequestException = Exception
+    def __init__(s): s.v, s.caducado, s.falla, s.meta = {'es': [], 'en': []}, set(), 0, None
+    def quien(s, h): return h['Authorization'].split()[-1]
+    def post(s, url, data=None, params=None, json=None, headers=None, timeout=None):
+        if 'oauth2' in url:
+            i = data['refresh_token']
+            return R({'error': 'invalid_grant'}, 400) if i in s.caducado else R({'access_token': i})
+        s.meta = json; return R({}, headers={'Location': 'https://subida'})
+    def put(s, url, data=None, headers=None, timeout=None):
+        if s.falla: s.falla -= 1; return R({'error': {'message': 'boom'}}, 503)
+        i = s.quien(headers); y = {'id': f'{i}{len(s.v[i])}', **s.meta}; y['status']['uploadStatus'] = 'uploaded'; s.v[i].insert(0, y); return R(y)
+    def get(s, url, params=None, headers=None, timeout=None):
+        if url.startswith('https://web'): return R(content=b'x' * 200000)
+        i = s.quien(headers)
+        if url.endswith('channels'): return R({'items': [{'id': yt.CANALES[i][1], 'contentDetails': {'relatedPlaylists': {'uploads': 'U'}}}]})
+        if url.endswith('playlistItems'): return R({'items': [{'contentDetails': {'videoId': y['id']}} for y in s.v[i]]})
+        return R({'items': s.v[i]})
+
+
+from nutria import youtube as yt
+OAUTH = {'client_id': 'c', 'client_secret': 's', 'es': 'es', 'en': 'en'}
+
+
+def preparar(monkeypatch, cuando):
+    f = YouTube(); monkeypatch.setattr(yt, 'requests', f); monkeypatch.setattr(yt, 'ahora', lambda: cuando)
+    tirada = [{'ok': True, 'fecha': f'2027-01-{d:02d}', 'titulo': f'Título {d}', 'descripcion': 'Texto <b>'} for d in range(4, 11)] + [{'ok': False, 'fecha': '2027-01-05'}]
+    docus = [{'ok': True, 'fecha': '2027-01-04', 'idioma': i, 'titulo': f'Docu {i}', 'descripcion': 'd', 'ia': True} for i in ('es', 'en')]
+    return f, tirada, docus
+
+
+def test_youtube_programa_todo_y_no_duplica(monkeypatch):
+    f, t, d = preparar(monkeypatch, a(2027, 1, 3, 21, 0))
+    hechos, malos = yt.procesar(yt.pendientes(t, d), OAUTH, 'https://web')
+    assert (len(hechos), malos, len(f.v['es']), len(f.v['en'])) == (9, [], 8, 1)
+    horas = {y['snippet']['tags'][0]: y['status']['publishAt'] for y in f.v['es'] + f.v['en']}
+    assert horas['efemeride-2027-01-04'] == '2027-01-04T12:30:00Z' and horas['docu-2027-01-04'] == horas['docu-en-2027-01-04'] == '2027-01-04T18:00:00Z'
+    assert all(y['status']['privacyStatus'] == 'private' for y in f.v['es']) and '<' not in f.v['es'][0]['snippet']['description']
+    assert yt.procesar(yt.pendientes(t, d), OAUTH, 'https://web') == ([], []) and len(f.v['es']) == 8
+
+
+def test_youtube_respeta_lo_subido_a_mano(monkeypatch):
+    f, t, d = preparar(monkeypatch, a(2026, 12, 31, 14, 45))                          # subido en Studio para las 15:00, sin etiqueta
+    f.v['es'] = [{'id': 'm', 'snippet': {'title': 'Andy 🎸'}, 'status': {'privacyStatus': 'private', 'publishAt': '2026-12-31T14:00:00Z', 'uploadStatus': 'processed'}}]
+    lista = yt.pendientes([{'ok': True, 'fecha': '2026-12-31', 'titulo': 'Andy 🎸', 'descripcion': 'x'}], [])
+    assert yt.procesar(lista, OAUTH, 'https://web') == ([], []) and len(f.v['es']) == 1
+    monkeypatch.setattr(yt, 'ahora', lambda: a(2026, 12, 31, 17, 0))                  # pasó su hora y sigue privado: avisa
+    assert 'sigue sin ser público' in yt.procesar(lista, OAUTH, 'https://web')[1][0]
+
+
+def test_youtube_fallos(monkeypatch):
+    f, t, d = preparar(monkeypatch, a(2027, 1, 3, 21, 0)); f.falla = 1
+    h, malos = yt.procesar(yt.pendientes(t, d), OAUTH, 'https://web')
+    assert len(h) == 8 and malos == []                                                 # queda tiempo: lo repite el siguiente turno sin correo
+    assert len(yt.procesar(yt.pendientes(t, d), OAUTH, 'https://web')[0]) == 1
+    f.caducado = {'en'}
+    h, malos = yt.procesar(yt.pendientes(t, d), OAUTH, 'https://web')
+    assert len(malos) == 1 and 'volver a autorizar' in malos[0]
+    f, t, d = preparar(monkeypatch, a(2027, 1, 3, 21, 0))
+    monkeypatch.setitem(yt.CANALES, 'es', ('La Nutria Roja', 'OTRO')); f2 = yt.CANALES; real = dict(f2)
+    monkeypatch.setattr(YouTube, 'get', lambda s, url, **k: R({'items': [{'id': 'EQUIVOCADO', 'contentDetails': {}}]}))
+    h, malos = yt.procesar(yt.pendientes(t, d), OAUTH, 'https://web')
+    assert h == [] and all('no es del canal' in m for m in malos) and not f.v['es']
+
+
+def test_youtube_extra_sale_ya(monkeypatch):
+    f, _, _ = preparar(monkeypatch, a(2026, 12, 31, 12, 0))
+    tib = {'ok': True, 'fecha': '2026-12-25', 'idioma': 'en', 'titulo': 'Sharks', 'descripcion': 'd'}
+    assert yt.pendientes([], [tib]) == []
+    yt.procesar(yt.pendientes([], [tib], {'docu-en-2026-12-25'}), OAUTH, 'https://web')
+    assert f.v['en'][0]['status']['privacyStatus'] == 'public'

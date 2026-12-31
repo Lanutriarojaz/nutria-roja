@@ -151,6 +151,44 @@ def recoger():
 CANALES_YT = {'es': 'UCYBRd4-WO871UN7Yqn-nSPg', 'en': 'UCu6T5HbDJiAp3Q1nHeVjufw'}
 
 
+def youtube_directo(videos):
+    """Desde el 31-dic-2026 YouTube no pasa por Buffer: sus vídeos y números se leen de YouTube y se juntan con el mismo vídeo de TikTok/Instagram."""
+    clave = os.environ.get('YOUTUBE_API_KEY')
+    if not clave:
+        return
+    api, por_id = 'https://www.googleapis.com/youtube/v3', {v['id']: v for v in videos}
+    vistos = ' '.join(((v['redes'].get('youtube') or {}).get('enlace') or '') for v in videos)
+    for idioma, cuenta, _ in CUENTAS:
+        try:
+            ids, pagina = [], None
+            for _ in range(40):
+                r = requests.get(f'{api}/playlistItems', params={'part': 'contentDetails', 'playlistId': 'UU' + CANALES_YT[idioma][2:], 'maxResults': 50,
+                                                                 'key': clave, **({'pageToken': pagina} if pagina else {})}, timeout=30).json()
+                if r.get('error'):
+                    raise RuntimeError(r['error'].get('message'))
+                nuevos = [x['contentDetails'] for x in r.get('items', [])]
+                ids += [x['videoId'] for x in nuevos if x.get('videoPublishedAt', '9') >= '2026-12-31' and x['videoId'] not in vistos]
+                pagina = r.get('nextPageToken')
+                if not pagina or any(x.get('videoPublishedAt', '9') < '2026-12-31' for x in nuevos):
+                    break
+            for i in range(0, len(ids), 50):
+                for y in requests.get(f'{api}/videos', params={'part': 'snippet,statistics', 'id': ','.join(ids[i:i + 50]), 'key': clave}, timeout=30).json().get('items', []):
+                    texto, pub, st = y['snippet'].get('description') or '', y['snippet']['publishedAt'], y.get('statistics', {})
+                    serie, slug = _serie(texto), re.sub(r'[^a-z0-9]', '', texto.lower())[:60]
+                    k = f"{idioma}|{pub[:10]}|{slug}"
+                    v = por_id.get(k)
+                    if v is None:
+                        v = por_id[k] = {'id': k, 'idioma': idioma, 'cuenta': cuenta, 'fecha': pub[:10], 'serie': serie, 'titulo': _titulo(texto), 'texto': texto[:600],
+                                         'año': _año(texto) if serie == 'Efemérides' else None, 'redes': {}}
+                        v['epoca'] = _epoca(v['año']); videos.append(v)
+                    v['redes']['youtube'] = {'post': 'yt-' + y['id'], 'enlace': f"https://www.youtube.com/shorts/{y['id']}", 'hora': pub[11:16],
+                                             'actualizado': dt.datetime.now(dt.timezone.utc).isoformat()[:16], 'canal': y['snippet'].get('channelTitle', ''),
+                                             'vistas': int(st.get('viewCount', 0)), 'megusta': int(st.get('likeCount', 0)), 'comentarios': int(st.get('commentCount', 0))}
+        except Exception as e:
+            print(f'⚠️ YouTube directo ({cuenta}): {str(e)[:120]}')
+    videos.sort(key=lambda v: v['fecha'], reverse=True)
+
+
 def youtube(videos):
     """Con la clave gratuita de la API de YouTube: textos de los comentarios de cada Short y datos de los dos canales."""
     clave = os.environ.get('YOUTUBE_API_KEY')
@@ -234,6 +272,7 @@ def main():
     if not clave:
         sys.exit('Falta la contraseña del panel (secreto PANEL_CLAVE)')
     videos = recoger()
+    youtube_directo(videos)
     canales = youtube(videos)
     h = guardar_historial(videos)
     datos = {'canales': canales, 'actualizado': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), 'videos': videos,

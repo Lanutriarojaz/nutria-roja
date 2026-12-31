@@ -73,8 +73,10 @@ jobs:
           nombre=$(basename "$(ls salida-docu/diario/docu-*.mp4 | head -1)")
           export LIMITE=$(date -d '8 days ago' +%F)
           .github/media.sh "Documental $nombre" '
-            for v in docu-*.mp4; do d=$(echo "$v" | grep -o "20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]" || true); if [ -n "$d" ] && [ "$d" \< "$LIMITE" ]; then rm -f "$v"; fi; done
-            cp "$GITHUB_WORKSPACE"/salida-docu/diario/docu-*.mp4 .' || exit 1
+            for v in docu-*.mp4 docu-*.json; do d=$(echo "$v" | grep -o "20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]" || true); if [ -n "$d" ] && [ "$d" \< "$LIMITE" ]; then rm -f "$v"; fi; done
+            cp "$GITHUB_WORKSPACE"/salida-docu/diario/docu-*.mp4 .
+            # la ficha de cada vídeo (título y texto): de aquí la coge el flujo de YouTube
+            python3 "$GITHUB_WORKSPACE/.github/fichas.py" "$GITHUB_WORKSPACE/salida-docu/diario" .' || exit 1
           for i in $(seq 1 40); do
             [ "$(curl -s -o /dev/null -w '%{http_code}' "$PAGES/$nombre")" = 200 ] && echo "Pages listo" && exit 0
             sleep 15

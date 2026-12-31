@@ -1,0 +1,73 @@
+name: YouTube (subida directa, sin Buffer)
+
+# Mira qué vídeos de los próximos días faltan en YouTube y los sube ya programados a su hora: YouTube los hace públicos solo.
+# Se lanza al acabar la tirada y el documental, y varias veces al día por si GitHub se retrasa. Si no falta nada, acaba en segundos.
+on:
+  workflow_run:
+    workflows: ['Tirada semanal', 'Documental del día']
+    types: [completed]
+  schedule:
+    - cron: '11 4 * * *'
+    - cron: '41 9 * * *'
+    - cron: '26 14 * * *'
+    - cron: '56 19 * * *'
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Solo mirar, sin subir nada'
+        type: boolean
+        default: false
+      recuperar:
+        description: 'Ids de ejecuciones del documental cuya ficha falta en la web, separados por espacios'
+        required: false
+      extra:
+        description: 'Documentales atrasados que se publican ya (docu-en-AAAA-MM-DD, separados por comas)'
+        required: false
+
+permissions:
+  contents: write
+  actions: read
+  issues: write
+
+concurrency: youtube
+
+jobs:
+  youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      MEDIA_BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Recuperar fichas de documentales anteriores
+        if: inputs.recuperar != ''
+        env:
+          IDS: ${{ inputs.recuperar }}
+        run: |
+          mkdir -p /tmp/fichas
+          for id in $IDS; do
+            rm -rf /tmp/art; gh run download "$id" -n documental -D /tmp/art
+            python .github/fichas.py /tmp/art /tmp/fichas
+          done
+          .github/media.sh "Fichas de documentales" 'cp /tmp/fichas/*.json .'
+          for f in /tmp/fichas/*.json; do
+            for i in $(seq 1 40); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$MEDIA_BASE/$(basename "$f")")" = 200 ] && break; sleep 15; done
+          done
+      - name: Subir a YouTube lo que falte
+        id: r
+        env:
+          YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
+          EXTRA: ${{ inputs.extra }}
+        run: python -m nutria.youtube ${{ inputs.prueba && '--prueba' || '' }} --extra "$EXTRA"
+      - name: Correo solo si algo necesita atención
+        if: steps.r.outputs.ok == 'no' && !inputs.prueba
+        run: .github/aviso.sh "${{ steps.r.outputs.titulo }}" --body-file informe-youtube.md
+      - name: Correo si el flujo falla
+        if: failure()
+        run: .github/aviso.sh "📺 El flujo de YouTube ha fallado" "Detalles en ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

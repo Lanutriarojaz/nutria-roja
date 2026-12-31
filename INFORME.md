@@ -10,15 +10,15 @@
 | Domingo 22:07, lunes 01:37 y cada madrugada | GitHub | Red de seguridad: hace solo los días que falten (Gemini, si no hay guion) |
 | Martes y jueves, 3 turnos | GitHub | Fabrica el documental del día siguiente |
 | Cada día 13:30 | Buffer | Efeméride en TikTok e Instagram |
-| Cada día, de 13:30 a 15:55 | Buffer | Efeméride en YouTube, 5 minutos más tarde cada día; un día de descanso cada 30 |
-| Lunes, miércoles y viernes 19:00 | Buffer | Documental: TikTok e Instagram (La Nutria Roja) y las 3 redes de The Red Otter |
+| Cada día 13:30 | YouTube | Efeméride en YouTube (la sube GitHub por adelantado y YouTube la publica a su hora) |
+| Lunes, miércoles y viernes 19:00 | Buffer y YouTube | Documental en las 3 redes de La Nutria Roja y de The Red Otter |
 
 ## Qué pasa si algo falla
 
 - **No hay iPhone o falla el atajo:** lo escribe Gemini.
 - **GitHub se retrasa:** lo hace otro turno; los documentales se fabrican la víspera.
 - **Un día sale mal:** se reintenta cada madrugada solo ese día.
-- **YouTube rechaza por el límite:** no se reintenta tarde, porque tumbaría el del día siguiente.
+- **Falla una subida a YouTube:** se repite sola en el siguiente turno (4 al día), sin duplicar. Solo hay correo si quedan menos de 6 horas o si Google pide volver a autorizar el canal.
 
 ## Coste: 0 €
 
@@ -28,6 +28,7 @@
 | GitHub Pages | Gratis | 1 GB | ~200 MB |
 | Gemini | Gratis | Cupo diario por modelo y cuenta | ~30 peticiones/semana |
 | Buffer | Free | 3 canales, 10 vídeos en cola por canal | 3 canales, 7 en cola |
+| API de YouTube | Gratis | 100 subidas al día | ~2 al día |
 | Wikipedia, Commons, voz, ffmpeg | Libres | — | — |
 
 ## Protecciones

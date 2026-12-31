@@ -93,7 +93,7 @@ jobs:
           # Esperar a que GitHub Pages sirva TODOS los vídeos (no solo el primero) antes de dárselos a Buffer
           python -m nutria.esperar salida/tirada.json "$PAGES" 15
 
-      - name: Programar en Buffer (TikTok, YouTube, Instagram)
+      - name: Programar en Buffer (TikTok, Instagram)
         if: ${{ steps.plan.outputs.hacer == 'si' && (github.event_name == 'schedule' || inputs.publicar) }}
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}

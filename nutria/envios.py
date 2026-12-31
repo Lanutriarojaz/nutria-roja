@@ -1,4 +1,4 @@
-"""Vigilante DESPUÉS de publicar: busca en Buffer los posts que fallaron al enviarse en las últimas 30 h (las dos cuentas),
+"""Vigilante DESPUÉS de publicar (TikTok e Instagram; YouTube lo vigila nutria/youtube.py): busca en Buffer los posts que fallaron al enviarse en las últimas 30 h (las dos cuentas),
 los reintenta una vez (menos los que Buffer rechaza por el límite diario: publicarlos tarde hace que rechace también el del día siguiente) y, si alguno sigue fallando, deja informe-envios.md y ok=no en $GITHUB_OUTPUT para mandar UN correo.
 Si todo salió bien, silencio. Uso: python -m nutria.envios"""
 import datetime as dt
@@ -30,7 +30,7 @@ def fallidos(clave, desde):
                        '{ edges { node { id dueAt channelService text error { message rawError } } } } }', {'o': o['id']})
         for e in d['posts']['edges']:
             n = e['node']
-            if n.get('dueAt') and dt.datetime.fromisoformat(n['dueAt'].replace('Z', '+00:00')) >= desde:
+            if n.get('channelService') != 'youtube' and n.get('dueAt') and dt.datetime.fromisoformat(n['dueAt'].replace('Z', '+00:00')) >= desde:
                 out.append(n)
     return out
 
